@@ -5,6 +5,16 @@ A loom test prints `1 passed` on a build with a lost update; evidence-audit rank
 [![CI](https://img.shields.io/github/actions/workflow/status/repowazdogz-droid/evidence-audit/ci.yml?branch=main&label=CI)](https://github.com/repowazdogz-droid/evidence-audit/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/repowazdogz-droid/evidence-audit)](https://github.com/repowazdogz-droid/evidence-audit/releases/latest)
 
+## Warning, 23 November 2026: check (d) is not proof acceptance
+
+Check (d), the axiom-policy diff, parses recorded `#print axioms` text. That acceptance method
+has a demonstrated weakness. In our own testing, given deliberately forged input, checks of
+this kind reported a proof of `False` as accepted. A PASS from check (d) says only that a
+capture's text is within policy. It is not evidence that the Lean kernel checked a theorem, and
+a theorem whose acceptance rests on it has unknown verification status. This does not show
+that any theorem in the case studies is false, and it does not report a general failure of the
+Lean kernel. The Kani, loom and `cargo test` analyzers do not use this method.
+
 ## Try it
 
 Needs Python 3.10 or newer. From a fresh clone:
@@ -140,6 +150,9 @@ Check (d) carries the hazard that motivated it. `#print axioms Foo` reports the 
 qualified name, so `'Ns.Foo' depends on axioms: [...]`. A naive exact-name grep finds
 nothing, and "found nothing" is textually identical to "no axioms". A required theorem
 with no reported line resolves to `UNKNOWN`, never to `PASS`.
+
+Check (d) is not proof acceptance: printed axiom text can be forged. See the warning at the
+top of this README.
 
 ## What this does not show
 
